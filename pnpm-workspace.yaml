@@ -2,4 +2,4 @@ allowBuilds:
   '@biomejs/biome': true
   esbuild: true
 minimumReleaseAgeExclude:
-  - seyfert@5.1.0
+  - seyfert@6.0.0
