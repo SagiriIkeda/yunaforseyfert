@@ -1,6 +1,6 @@
 {
     "name": "yunaforseyfert",
-    "version": "1.2.4",
+    "version": "1.2.5",
     "description": "Yunathings for seyfert",
     "private": true,
     "packageManager": "pnpm@12.25.1",
