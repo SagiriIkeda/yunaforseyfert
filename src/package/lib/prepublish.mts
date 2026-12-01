@@ -9,6 +9,7 @@ const {
     "lint-staged": _l,
     private: _p,
     devDependencies: _dev,
+    packageManager: _pm,
     ...newPackageJsonRaw
 } = packageJson as typeof packageJson & { private: boolean };
 

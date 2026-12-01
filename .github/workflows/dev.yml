@@ -1,0 +1,56 @@
+name: Publish beta version
+
+on:
+    push:
+        branches:
+            - main
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    publish_dev:
+        name: Publish Dev
+        runs-on: ubuntu-latest
+        permissions:
+            id-token: write
+        if: github.repository == 'SagiriIkeda/yunaforseyfert'
+        env:
+            NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        steps:
+            - name: Check out code
+              uses: actions/checkout@v6
+
+            - name: Install Node
+              uses: actions/setup-node@v6
+              with:
+                  node-version: "24.x"
+                  registry-url: "https://registry.npmjs.org"
+
+            - uses: pnpm/action-setup@v4
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            # This publishes to npm on every push to main, so it does not go out unchecked.
+            - name: Typecheck
+              run: pnpm tsc:check
+
+            - name: Run tests
+              run: pnpm vitest run test
+
+            - name: Verify npm token
+              run: npm whoami
+
+            # The root package.json is private: the publishable package is assembled in `.npm`
+            # (see src/package/lib/prepublish.mts), so the version is bumped before building it.
+            - name: Publish dev tag
+              id: publish
+              run: |
+                  new_version=$(npm version prerelease --preid dev-${{github.run_id}} --no-git-tag-version)
+                  echo "New version: $new_version"
+                  pnpm pkg:prepare
+                  npm config set //registry.npmjs.org/:_authToken ${NODE_AUTH_TOKEN}
+                  cd .npm
+                  npm publish --provenance --tag=dev

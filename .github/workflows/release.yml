@@ -1,0 +1,90 @@
+name: Publish
+
+on:
+    push:
+        branches:
+            - release
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    build:
+        name: Publish
+        runs-on: ubuntu-latest
+        if: github.repository == 'SagiriIkeda/yunaforseyfert'
+        permissions:
+            # npm provenance needs id-token; contents:write is for creating the tag and the release entry.
+            # Nothing is pushed back to a branch.
+            id-token: write
+            contents: write
+        steps:
+            - name: Check out code
+              uses: actions/checkout@v6
+
+            - name: Install Node
+              uses: actions/setup-node@v6
+              with:
+                  node-version: "24.x"
+                  registry-url: "https://registry.npmjs.org"
+
+            - uses: pnpm/action-setup@v4
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Typecheck
+              run: pnpm tsc:check
+
+            - name: Run tests
+              run: pnpm vitest run test
+
+            # The version in package.json is the release: bump it on `main` and merge into `release`.
+            # Publishing is skipped when that version is already on npm, so a merge that carries no bump
+            # (or a re-run) is a no-op instead of a failure.
+            - name: Publish to npm
+              id: publish
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+              run: |
+                  version=$(node -p "require('./package.json').version")
+
+                  if npm view "yunaforseyfert@$version" version > /dev/null 2>&1; then
+                    echo "yunaforseyfert@$version is already published, nothing to do."
+                    exit 0
+                  fi
+
+                  echo "Publishing yunaforseyfert@$version"
+                  # The root package.json is private: the publishable package is assembled in `.npm`.
+                  pnpm pkg:prepare
+                  npm config set //registry.npmjs.org/:_authToken ${NODE_AUTH_TOKEN}
+                  (cd .npm && npm publish --provenance)
+
+                  echo "version=$version" >> "$GITHUB_OUTPUT"
+
+            # Only runs when the publish step actually published: a merge carrying no bump leaves `version`
+            # unset and this is skipped, so no empty release is created.
+            - name: Create the GitHub release
+              if: steps.publish.outputs.version != ''
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  version="${{ steps.publish.outputs.version }}"
+                  tag="v$version"
+
+                  # Same idempotency the publish step has. It matters when npm went through but this step did
+                  # not: a re-run would find the version already published, skip it, and the release would
+                  # never be created — so this has to be reachable and harmless on a second pass.
+                  if gh release view "$tag" > /dev/null 2>&1; then
+                    echo "$tag already exists, nothing to do."
+                    exit 0
+                  fi
+
+                  echo "Tagging ${{ github.sha }} as $tag"
+
+                  gh release create "$tag" \
+                    --target "${{ github.sha }}" \
+                    --title "Release $tag" \
+                    --generate-notes \
+                    --latest

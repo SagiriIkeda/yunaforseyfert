@@ -3,6 +3,7 @@
     "version": "1.2.4",
     "description": "Yunathings for seyfert",
     "private": true,
+    "packageManager": "pnpm@12.25.1",
     "main": "./build/index.cjs",
     "module": "./build/index.mjs",
     "types": "./build/index.d.cts",
@@ -19,7 +20,8 @@
     ],
     "scripts": {
         "bot": "cd src/bot-test && tsx watch --env-file=.env .",
-        "pkg:pack": "vitest run test && pnpm build && tsx src/package/lib/prepublish.mts && cd .npm && npm pack && echo pkg:pack done",
+        "pkg:prepare": "pnpm build && tsx src/package/lib/prepublish.mts",
+        "pkg:pack": "vitest run test && pnpm pkg:prepare && cd .npm && npm pack && echo pkg:pack done",
         "pkg:publish": "cd .npm && npm publish",
         "pkg:publish-dev": "cd .npm && npm publish --tag dev",
         "prepare": "pnpm build && pnpm husky",
@@ -54,16 +56,16 @@
         "seyfert": ">=5.1.0"
     },
     "devDependencies": {
-        "@biomejs/biome": "1.8.0",
-        "@types/node": "^20.14.2",
+        "@biomejs/biome": "2.6.9",
+        "@types/node": "^26.6.11",
         "didyoumean2": "^7.0.4",
-        "esbuild": "^0.28.0",
+        "esbuild": "^0.28.2",
         "husky": "^9.1.7",
-        "lint-staged": "^17.0.5",
+        "lint-staged": "^17.6.3",
         "seyfert": "6.0.0",
-        "tsdown": "^0.22.0",
-        "tsx": "^4.22.3",
+        "tsdown": "^0.23.7",
+        "tsx": "^4.23.15",
         "typescript": "^7.0.2",
-        "vitest": "^4.1.10"
+        "vitest": "^5.1.2"
     }
 }
