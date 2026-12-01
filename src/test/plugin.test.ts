@@ -37,6 +37,7 @@ describe("plugin", async () => {
         await client.start();
     } catch (e) {
         if (typeof e === "object" && e && "code" in e && e.code !== "API_Unauthorized_0") {
+            // biome-ignore lint/suspicious/noConsole: surface unexpected client.start() errors in the test output
             console.error(e);
         }
     }

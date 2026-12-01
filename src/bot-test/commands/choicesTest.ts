@@ -1,5 +1,5 @@
 import { inspect } from "node:util";
-import { Command, type CommandContext, Declare, Options, createNumberOption, createStringOption } from "seyfert";
+import { Command, type CommandContext, createNumberOption, createStringOption, Declare, Options } from "seyfert";
 
 const options = {
     choice: createStringOption({

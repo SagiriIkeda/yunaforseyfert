@@ -1,15 +1,15 @@
 import {
     Client,
     Command,
+    createBooleanOption,
+    createNumberOption,
+    createStringOption,
+    createUserOption,
     Message,
     type MessageData,
     Options,
     User,
     type UsingClient,
-    createBooleanOption,
-    createNumberOption,
-    createStringOption,
-    createUserOption,
 } from "seyfert";
 import { HandleCommand } from "seyfert/lib/commands/handle";
 import type { APIUser } from "seyfert/lib/types";

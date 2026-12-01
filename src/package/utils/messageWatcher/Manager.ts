@@ -12,9 +12,9 @@ import { Transformers } from "seyfert/lib/client/transformers";
 import type { MakeRequired } from "seyfert/lib/common";
 import type { APIMessage, GatewayMessageUpdateDispatchData } from "seyfert/lib/types";
 import { type CommandUsable, Keys } from "../../things";
-import { type WatchersController, createId } from "./Controller";
-import { MessageWatcher } from "./Watcher";
+import { createId, type WatchersController } from "./Controller";
 import type { WatcherOptions } from "./types";
+import { MessageWatcher } from "./Watcher";
 
 type EventKeys<O extends OptionsRecord> = Extract<keyof MessageWatcher<O>, `on${string}Event`>;
 type EventParams<O extends OptionsRecord, E extends EventKeys<O>> = Parameters<OmitThisParameter<NonNullable<MessageWatcher<O>[E]>>>;

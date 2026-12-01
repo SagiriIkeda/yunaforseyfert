@@ -1,4 +1,4 @@
-import { type CommandContext, Declare, Group, LimitedCollection, Options, SubCommand, createStringOption } from "seyfert";
+import { type CommandContext, createStringOption, Declare, Group, LimitedCollection, Options, SubCommand } from "seyfert";
 import { Shortcut } from "../../../package/utils/commandsResolver/decorators";
 
 const options = {

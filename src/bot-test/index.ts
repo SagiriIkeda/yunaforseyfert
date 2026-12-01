@@ -1,4 +1,4 @@
-import { Client, type ParseClient, definePlugins } from "seyfert";
+import { Client, definePlugins, type ParseClient } from "seyfert";
 import { Yuna } from "../package/index";
 
 const client = new Client({

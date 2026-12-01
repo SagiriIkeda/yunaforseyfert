@@ -2,7 +2,7 @@ import { type Command, SubCommand } from "seyfert";
 import type { BaseClient } from "seyfert/lib/client/base";
 import { ApplicationCommandType } from "seyfert/lib/types";
 import { type AvailableClients, type Instantiable, Keys, type YunaCommandUsable, type YunaGroupType } from "../../things";
-import { type YunaResolverResult, baseResolver } from "./base";
+import { baseResolver, type YunaResolverResult } from "./base";
 import { getFallbackCommandName } from "./decorators";
 import type { YunaCommandsResolverConfig } from "./resolver";
 

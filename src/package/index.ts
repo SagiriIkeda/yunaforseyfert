@@ -1,30 +1,24 @@
 import { fullNameOf } from "./lib/utils.js";
 import "./seyfert.js";
-import { getCommandsMetadata, prepareCommands, resolve } from "./utils/commandsResolver/prepare.js";
-import { YunaCommandsResolver, type YunaCommandsResolverConfig } from "./utils/commandsResolver/resolver.js";
-import { YunaParser } from "./utils/parser/parser.js";
 
-import { type Command, CommandContext, type Message, type SubCommand, createPlugin } from "seyfert";
+import { type Command, CommandContext, createPlugin, type Message, type SubCommand } from "seyfert";
 import type { CommandOptionWithType } from "seyfert/lib/commands/handle.js";
 import { ApplicationCommandOptionType } from "seyfert/lib/types/index.js";
 import { Keys } from "./things.js";
+import { getCommandsMetadata, prepareCommands, resolve } from "./utils/commandsResolver/prepare.js";
+import { YunaCommandsResolver, type YunaCommandsResolverConfig } from "./utils/commandsResolver/resolver.js";
 import type { YunaMessageWatcherControllerConfig } from "./utils/messageWatcher/Controller.js";
 import { YunaWatcherUtils } from "./utils/messageWatcher/watcherUtils.js";
 import type { YunaParserCreateOptions } from "./utils/parser/configTypes.js";
 import { mergeConfig } from "./utils/parser/createConfig.js";
+import { YunaParser } from "./utils/parser/parser.js";
 
+export type { ArgPosition, ArgsResult, ArgsResultMetadata, YunaGroupType as GroupType } from "./things.js";
+export type { YunaResolverResult } from "./utils/commandsResolver/base.js";
 export { DeclareFallbackSubCommand, Shortcut } from "./utils/commandsResolver/decorators.js";
-export { Watch } from "./utils/messageWatcher/watcherUtils.js";
-export { DeclareParserConfig } from "./utils/parser/createConfig.js";
-
-export { createWatcher } from "./utils/messageWatcher/controllerUtils.js";
-
-export type { MessageWatcherManager } from "./utils/messageWatcher/Manager.js";
-export type { MessageWatcher } from "./utils/messageWatcher/Watcher.js";
-
-export type { ArgPosition, ArgsResult, ArgsResultMetadata } from "./things.js";
 export type { InferWatcherContext } from "./utils/messageWatcher/Controller.js";
-
+export { createWatcher } from "./utils/messageWatcher/controllerUtils.js";
+export type { MessageWatcherManager } from "./utils/messageWatcher/Manager.js";
 export type {
     DecoratorWatchOptions,
     InferWatcher,
@@ -35,9 +29,9 @@ export type {
     WatcherOnUsageErrorEvent,
     WatcherOptions,
 } from "./utils/messageWatcher/types.js";
-
-export type { YunaGroupType as GroupType } from "./things.js";
-export type { YunaResolverResult } from "./utils/commandsResolver/base.js";
+export type { MessageWatcher } from "./utils/messageWatcher/Watcher.js";
+export { Watch } from "./utils/messageWatcher/watcherUtils.js";
+export { DeclareParserConfig } from "./utils/parser/createConfig.js";
 
 export const ParserRecommendedConfig = {
     /** things that I consider necessary in an Eval command. */

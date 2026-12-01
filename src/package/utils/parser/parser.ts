@@ -6,7 +6,7 @@ import { type ArgPosition, type ArgsResult, type ArgsResultPositions, Keys } fro
 import { YunaParserCommandMetaData } from "./CommandMetaData";
 import { YunaParserOptionsChoicesResolver } from "./choicesResolver";
 import type { ValidLongTextTags, ValidNamedOptionSyntax, YunaParserCreateOptions } from "./configTypes";
-import { RemoveFromCheckNextChar, RemoveLongCharEscapeMode, RemoveNamedEscapeMode, createConfig, createRegexes } from "./createConfig";
+import { createConfig, createRegexes, RemoveFromCheckNextChar, RemoveLongCharEscapeMode, RemoveNamedEscapeMode } from "./createConfig";
 
 const InvalidTagsToBeLong = new Set(["-", ":"]);
 
@@ -29,13 +29,13 @@ const evaluateBackescapes = (
 const backescapesRegex = /\\/;
 const codeBlockLangRegex = /^([^\s]+)\n/;
 
-const flagNextSymbolBackEscapesRegex = /^(\\+)([\=\:])/;
+const flagNextSymbolBackEscapesRegex = /^(\\+)([=:])/;
 
 const spacesRegex = /[\s\x7F\n]/;
 
 const backtick = "`";
 
-const useNonValueLongTextTagStart = /[\s\x7F\n\"\'\`]/;
+const useNonValueLongTextTagStart = /[\s\x7F\n"'`]/;
 
 export const YunaParser = (config: YunaParserCreateOptions = {}) => {
     const globalConfig = createConfig(config);

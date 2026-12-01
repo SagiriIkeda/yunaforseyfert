@@ -10,7 +10,7 @@ import PingCommand from "../bot-test/commands/ping";
 import TestCommand from "../bot-test/commands/test";
 import { Yuna } from "../package/index";
 import { type Instantiable, Keys, type YunaCommandUsable } from "../package/things";
-import { type YunaGroup, prepareCommands } from "../package/utils/commandsResolver/prepare";
+import { prepareCommands, type YunaGroup } from "../package/utils/commandsResolver/prepare";
 import type { YunaCommandsResolverConfig } from "../package/utils/commandsResolver/resolver";
 
 const client = new Client() as UsingClient;
@@ -71,7 +71,7 @@ describe("'Plugin' DidYouMean", () => {
             extendSearch() {
                 return {
                     findCommand(commandName: string) {
-                        //@ts-ignore i dont want to spend time on this :)
+                        //@ts-expect-error i dont want to spend time on this :)
                         const command = didyoumean(commandName, client.commands!.values, {
                             matchPath: ["name"],
                         });
@@ -87,7 +87,7 @@ describe("'Plugin' DidYouMean", () => {
             extendSearch() {
                 return {
                     findSubCommand(query, command) {
-                        //@ts-ignore
+                        //@ts-expect-error
                         return didyoumean(query, command.options, {
                             matchPath: ["name"],
                         }) as SubCommand | undefined; // this will skip group check, but this is only a test.

@@ -58,9 +58,8 @@ export interface DecoratorWatchOptions<
     onResponseDelete?: WatcherOnResponseDelete<M>;
 }
 
-export type InferCommandOptions<C extends YunaCommandUsable> = Parameters<NonNullable<C["run"]>>[0] extends CommandContext<infer O>
-    ? O
-    : never;
+export type InferCommandOptions<C extends YunaCommandUsable> =
+    Parameters<NonNullable<C["run"]>>[0] extends CommandContext<infer O> ? O : never;
 
 export type InferWatcher<C extends YunaCommandUsable> = MessageWatcher<InferCommandOptions<C>, InferWatcherContext<C>, C>;
 

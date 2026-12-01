@@ -57,7 +57,7 @@ export const createRegexes = ({ syntax }: YunaParserCreateOptions) => {
             })
             .join("") ?? "";
 
-    let checkNextChar: RegExp | undefined = undefined;
+    let checkNextChar: RegExp | undefined;
 
     if (hasAnyEspecialSyntax) {
         const extras: string[] = [];
@@ -86,14 +86,14 @@ export const createRegexes = ({ syntax }: YunaParserCreateOptions) => {
             has2HaphenSyntax && HaphenLength.push(2);
 
             namedSyntaxes.push(`(?<hyphens>-{${HaphenLength.join(",")}})(?<hyphensname>[a-zA-Z][a-zA-Z\\-\\_\\d]*)[\\=\\:]?`);
-            escapeModes.forNamed = /(\\+)([\:\s\-]|$)/g;
+            escapeModes.forNamed = /(\\+)([:\s-]|$)/g;
         } else {
             RemoveNamedEscapeMode(escapeModes, "\\-");
         }
 
         if (hasDottedSyntax) {
             namedSyntaxes.push("(?<dotsname>[a-zA-Z][a-zA-Z\\-\\_\\d]*)(?<dots>:)(?!\\/\\/[^\\s\\x7F])");
-            escapeModes.forNamedDotted = /(\\+)([\:\s\-\/]|$)/g;
+            escapeModes.forNamedDotted = /(\\+)([:\s\-/]|$)/g;
         } else {
             RemoveNamedEscapeMode(escapeModes, ":");
         }

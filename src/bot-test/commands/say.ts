@@ -1,4 +1,4 @@
-import { Command, type CommandContext, Declare, Embed, Options, createStringOption } from "seyfert";
+import { Command, type CommandContext, createStringOption, Declare, Embed, Options } from "seyfert";
 import { Watch } from "../../package";
 
 const options = {

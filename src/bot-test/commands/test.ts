@@ -1,5 +1,5 @@
 import { inspect } from "node:util";
-import { Command, type CommandContext, Declare, Embed, Options, createStringOption } from "seyfert";
+import { Command, type CommandContext, createStringOption, Declare, Embed, Options } from "seyfert";
 import { Yuna } from "../../package/index.js";
 import { Watch } from "../../package/utils/messageWatcher/watcherUtils.js";
 

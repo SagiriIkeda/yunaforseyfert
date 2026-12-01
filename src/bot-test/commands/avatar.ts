@@ -1,4 +1,4 @@
-import { Command, type CommandContext, Declare, Embed, Options, createStringOption, createUserOption } from "seyfert";
+import { Command, type CommandContext, createStringOption, createUserOption, Declare, Embed, Options } from "seyfert";
 
 const options = {
     user: createUserOption({

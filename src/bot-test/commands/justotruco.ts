@@ -1,4 +1,4 @@
-import { Command, type CommandContext, Declare, Options, createAttachmentOption, createStringOption } from "seyfert";
+import { Command, type CommandContext, createAttachmentOption, createStringOption, Declare, Options } from "seyfert";
 
 const options = {
     engine: createStringOption({

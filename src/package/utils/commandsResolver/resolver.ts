@@ -4,7 +4,7 @@ import type { CommandFromContent, HandleCommand } from "seyfert/lib/commands/han
 import type { Awaitable, MakeRequired } from "seyfert/lib/common";
 import { fullNameOf } from "../../lib/utils";
 import { baseResolver } from "./base";
-import { type GroupLink, type YunaCommandsMetadata, addCommandsEvents, getCommandsMetadata } from "./prepare";
+import { addCommandsEvents, type GroupLink, getCommandsMetadata, type YunaCommandsMetadata } from "./prepare";
 
 export interface SearchPlugin {
     findShortcut?(shortcutName: string, shortcuts?: (SubCommand | GroupLink)[]): (SubCommand | GroupLink) | undefined;
