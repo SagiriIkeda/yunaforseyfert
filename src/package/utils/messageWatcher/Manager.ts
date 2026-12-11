@@ -8,7 +8,7 @@ import {
     type SubCommand,
     type UsingClient,
 } from "seyfert";
-import { Transformers } from "seyfert/lib/client/transformers";
+import { Transformers } from "seyfert/lib/client/transformers.js";
 import type { MakeRequired } from "seyfert/lib/common";
 import type { APIMessage, GatewayMessageUpdateDispatchData } from "seyfert/lib/types";
 import { type CommandUsable, Keys } from "../../things";

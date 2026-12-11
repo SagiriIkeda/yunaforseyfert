@@ -1,5 +1,5 @@
 import type { CommandOption, SeyfertNumberOption, SeyfertStringOption } from "seyfert";
-import { ApplicationCommandOptionType } from "seyfert/lib/types";
+import { ApplicationCommandOptionType } from "seyfert/lib/types/index.js";
 import type { ExtendedOption } from "../../seyfert";
 import { Keys, type YunaCommandUsable } from "../../things";
 import type { CommandOptionWithType, ValidNamedOptionSyntax, YunaParserCreateOptions } from "./configTypes";

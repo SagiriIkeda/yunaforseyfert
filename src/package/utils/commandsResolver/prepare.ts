@@ -1,6 +1,6 @@
 import { type Command, SubCommand } from "seyfert";
 import type { BaseClient } from "seyfert/lib/client/base";
-import { ApplicationCommandType } from "seyfert/lib/types";
+import { ApplicationCommandType } from "seyfert/lib/types/index.js";
 import { type AvailableClients, type Instantiable, Keys, type YunaCommandUsable, type YunaGroupType } from "../../things";
 import { baseResolver, type YunaResolverResult } from "./base";
 import { getFallbackCommandName } from "./decorators";

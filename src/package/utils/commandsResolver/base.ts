@@ -1,6 +1,6 @@
 import type { Command, ContextMenuCommand, SubCommand } from "seyfert";
 import { IgnoreCommand } from "seyfert";
-import { ApplicationCommandOptionType, ApplicationCommandType } from "seyfert/lib/types";
+import { ApplicationCommandOptionType, ApplicationCommandType } from "seyfert/lib/types/index.js";
 import { type AvailableClients, Keys, type YunaCommandUsable, type YunaGroupType } from "../../things";
 import { type GroupLink, ShortcutType, type UseYunaCommandsClient, type YunaGroup } from "./prepare";
 import type { SearchPlugin, YunaCommandsResolverConfig } from "./resolver";

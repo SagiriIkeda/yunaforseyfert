@@ -1,6 +1,6 @@
 import type { Command, Message, SubCommand } from "seyfert";
 import type { CommandOptionWithType, HandleCommand } from "seyfert/lib/commands/handle";
-import { ApplicationCommandOptionType } from "seyfert/lib/types";
+import { ApplicationCommandOptionType } from "seyfert/lib/types/index.js";
 import type { ExtendedOption } from "../../seyfert";
 import { type ArgPosition, type ArgsResult, type ArgsResultPositions, Keys } from "../../things";
 import { YunaParserCommandMetaData } from "./CommandMetaData";
