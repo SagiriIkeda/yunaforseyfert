@@ -3,7 +3,7 @@
     "version": "1.2.5",
     "description": "Yunathings for seyfert",
     "private": true,
-    "packageManager": "pnpm@12.25.1",
+    "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
     "main": "./build/index.cjs",
     "module": "./build/index.mjs",
     "types": "./build/index.d.cts",
@@ -56,14 +56,14 @@
         "seyfert": ">=5.1.0"
     },
     "devDependencies": {
-        "@biomejs/biome": "2.6.9",
-        "@types/node": "^26.6.11",
+        "@biomejs/biome": "2.6.10",
+        "@types/node": "^26.6.12",
         "didyoumean2": "^7.0.4",
         "esbuild": "^0.28.2",
         "husky": "^9.1.7",
-        "lint-staged": "^17.6.3",
-        "seyfert": "6.0.0",
-        "tsdown": "^0.23.7",
+        "lint-staged": "^17.7.0",
+        "seyfert": "6.1.0",
+        "tsdown": "^0.23.10",
         "tsx": "^4.23.15",
         "typescript": "^7.0.2",
         "vitest": "^5.1.2"
